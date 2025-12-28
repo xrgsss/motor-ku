@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MotorKu - Beranda (Static)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <style>
+    /* Slim scrollbar */
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: #5ee6ff #0b1220;
+    }
+    *::-webkit-scrollbar { width: 10px; }
+    *::-webkit-scrollbar-track {
+      background: radial-gradient(circle at 30% 20%, rgba(88,28,135,0.18), transparent 40%), #0b1220;
+      border-radius: 999px;
+    }
+    *::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #5ee6ff, #38bdf8 40%, #a855f7);
+      border-radius: 999px;
+      border: 2px solid #0b1220;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    *::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #7ef5ff, #5ee6ff 45%, #c084fc);
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      align-items: center;
+      padding: 3.5rem 2.5rem 3rem;
+    }
+    .hero h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(2.4rem, 4vw, 3rem);
+      line-height: 1.1;
+      color: #e5e7eb;
+    }
+    .hero h1 .highlight {
+      background: var(--accent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .video-hero {
+      padding: 2.5rem 2rem 3rem;
+      display: flex;
+      justify-content: center;
+    }
+    .video-hero .video-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: linear-gradient(135deg, rgba(88,28,135,0.15), rgba(56,189,248,0.1));
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+      isolation: isolate;
+      aspect-ratio: 1920 / 600;
+      width: min(100%, 1920px);
+      min-height: 360px;
+    }
+    .video-hero video {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      height: 100%;
+      min-height: 360px;
+      background: #0b1225;
+    }
+    .video-hero .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(15,23,42,0.8) 10%, rgba(15,23,42,0.35) 60%, rgba(15,23,42,0.1));
+      z-index: 1;
+    }
+    .video-hero .content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 0.8rem;
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      color: #e2e8f0;
+      width: min(90%, 540px);
+      text-align: center;
+    }
+    .video-hero .content h3 {
+      margin: 0;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+    }
+    .product-carousel {
+      --card-width: 240px;
+      --per-view: 7;
+      --gap: 1rem;
+      position: relative;
+      width: min(100%, calc(var(--card-width) * var(--per-view) + var(--gap) * (var(--per-view) - 1) + 5rem));
+      margin: 0 auto;
+      padding: 0.5rem 2.5rem;
+      overflow: hidden;
+    }
+    .product-carousel::before,
+    .product-carousel::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 80px;
+      pointer-events: none;
+      z-index: 1;
+      background: linear-gradient(90deg, #0f172a 0%, rgba(15,23,42,0.85) 50%, rgba(15,23,42,0) 100%);
+    }
+    .product-carousel::after { right: 0; transform: scaleX(-1); }
+    .product-carousel::before { left: 0; }
+    .product-track {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      gap: var(--gap);
+      width: max-content;
+      transition: transform 0.35s ease;
+    }
+    .product-track .product-card { flex: 0 0 var(--card-width); width: var(--card-width); }
+    .product-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #4cc3ff, #3b82f6);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.2s ease;
+      z-index: 2;
+    }
+    .product-nav:hover { transform: translateY(-50%) scale(1.05); box-shadow: 0 16px 36px rgba(0,0,0,0.32); }
+    .product-nav:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
+    .product-nav.prev { left: 0; }
+    .product-nav.next { right: 0; }
+    .product-card {
+      position: relative;
+      background: #111827;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 18px;
+      padding: 0.9rem 0.9rem 1rem;
+      text-align: center;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      color: var(--text);
+      box-shadow: 0 14px 28px rgba(0,0,0,0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border 0.2s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px rgba(0,0,0,0.35);
+      border-color: rgba(168,85,247,0.35);
+    }
+    .product-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 14px;
+      background: #0b1225;
+    }
+    .product-card .name { color:var(--text); font-weight:700; font-size:1rem; margin:0.35rem 0 0; }
+    .product-card .brand { color:var(--muted); font-size:0.9rem; margin:0; letter-spacing:0.01em; }
+    .product-card .price { color:#cbd5e1; font-size:0.9rem; margin:0; }
+    .product-card .price.soldout { color: var(--muted); }
+    .product-card .actions { display:flex; justify-content:center; margin-top:0.35rem; }
+    .soldout-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(248,113,113,0.9);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+    }
+    .product-carousel .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 1.5rem;
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 14px;
+      background: rgba(12,19,38,0.8);
+    }
+    .hero-banner {
+      grid-template-columns: 1fr;
+      padding: 1.5rem 2rem 0.5rem;
+    }
+    .slides {
+      display: grid;
+      transition: transform 0.6s ease;
+    }
+    .hero-dots {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.5rem;
+    }
+    .hero-dots button {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255,255,255,0.4);
+      cursor: pointer;
+    }
+    @media (max-width: 1400px) { .product-carousel { --card-width: 220px; --per-view: 6; } }
+    @media (max-width: 1200px) { .product-carousel { --card-width: 210px; --per-view: 5; } }
+    @media (max-width: 1000px) { .product-carousel { --card-width: 200px; --per-view: 4; } }
+    @media (max-width: 860px) { .product-carousel { --card-width: 190px; --per-view: 3; } }
+    @media (max-width: 700px) {
+      .product-carousel { --card-width: 240px; --per-view: 1.5; padding: 0.5rem 1.4rem; }
+      .hero { padding: 2.5rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">
+      <img src="assets/images/motorku-logo.png" alt="MotorKu Logo">
+    </div>
+    <div class="menu">
+      <a href="index.html" class="active">Home</a>
+      <a href="motor.html">Motor</a>
+      <a class="btn" href="motor.html">Katalog</a>
+    </div>
+  </nav>
+
+  <section class="video-hero">
+    <div class="video-card">
+      <video src="assets/videos/hero.mp4" autoplay loop muted playsinline></video>
+      <div class="overlay"></div>
+      <div class="content">
+        <h3>Rasakan performa terbaik setiap perjalanan</h3>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: 1rem 2rem 0;">
+    <h2 style="color:#e5e7eb; margin: 0 0 1rem; text-align:center;">Katalog Motor</h2>
+    <div class="product-carousel" id="home-carousel">
+      <div class="product-track"></div>
+      <div class="empty-state" style="display:none;">Memuat data katalog...</div>
+      <button class="product-nav prev" type="button" aria-label="Geser kiri">&#10094;</button>
+      <button class="product-nav next" type="button" aria-label="Geser kanan">&#10095;</button>
+    </div>
+  </section>
+
+  <section class="hero hero-banner">
+    <div id="hero-slider" style="position: relative; border-radius: 18px; overflow: hidden; min-height: 320px;">
+      <div class="slides"></div>
+      <div class="hero-dots"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="brand">
+        <h3>Perselastore</h3>
+        <ul>
+          <li>6282126601967</li>
+          <li>Ruko Lamongan Trade Center A-31</li>
+          <li>perselastore@gmail.com</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Tentang</h4>
+        <ul>
+          <li>Beranda</li>
+          <li>Tentang</li>
+          <li>Produk</li>
+          <li>Kontak</li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom-bar">
+      <span>© Copyright 2020 - 2025</span>
+      <div class="social">
+        <span>F</span>
+        <span>T</span>
+        <span>I</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    const slides = [
+      'assets/images/hero1.jpg',
+      'assets/images/hero2.jpg',
+      'assets/images/hero3.jpg',
+    ];
+
+    function renderCarousel(products) {
+      const carousel = document.getElementById('home-carousel');
+      if (!carousel) return;
+      const track = carousel.querySelector('.product-track');
+      const empty = carousel.querySelector('.empty-state');
+      const prev = carousel.querySelector('.product-nav.prev');
+      const next = carousel.querySelector('.product-nav.next');
+
+      if (!products.length) {
+        empty.style.display = 'block';
+        prev.style.display = 'none';
+        next.style.display = 'none';
+        return;
+      }
+
+      track.innerHTML = '';
+      products.forEach((item) => {
+        const isSoldOut = (item.status || '').toLowerCase() === 'soldout';
+        const card = document.createElement('a');
+        card.className = 'product-card';
+        card.href = `product.html?id=${encodeURIComponent(item.id)}`;
+        card.innerHTML = `
+          ${isSoldOut ? '<div class="soldout-badge">Sold Out</div>' : ''}
+          <img src="${window.StaticSite.buildImageSrc(item.image)}" alt="${item.name}">
+          <p class="name">${item.name}</p>
+          ${item.brand ? `<p class="brand">${item.brand}</p>` : ''}
+          <p class="price ${isSoldOut ? 'soldout' : ''}">
+            ${isSoldOut ? 'Sold Out' : window.StaticSite.formatPrice(item.price)}
+          </p>
+          <div class="actions">
+            <button class="btn btn-primary" type="button">Lihat Produk</button>
+          </div>
+        `;
+        track.appendChild(card);
+      });
+
+      let index = 0;
+      const perView = () => parseFloat(getComputedStyle(carousel).getPropertyValue('--per-view')) || 1;
+      const step = () => {
+        const first = track.querySelector('.product-card');
+        const cw = first?.getBoundingClientRect().width || 0;
+        const gap = parseFloat(getComputedStyle(track).gap || 0);
+        return cw + gap;
+      };
+      const visibleCount = () => Math.max(1, Math.round(perView()));
+
+      const applyTransform = () => {
+        track.style.transform = `translateX(-${index * step()}px)`;
+      };
+
+      const normalize = () => {
+        const vis = visibleCount();
+        const total = products.length;
+        const maxIndex = Math.max(0, total - vis);
+        if (index < 0) index = maxIndex;
+        if (index > maxIndex) index = 0;
+        applyTransform();
+      };
+
+      prev.addEventListener('click', () => {
+        index -= 1;
+        normalize();
+      });
+      next.addEventListener('click', () => {
+        index += 1;
+        normalize();
+      });
+
+      window.addEventListener('resize', normalize);
+      normalize();
+    }
+
+    function renderHeroSlider() {
+      const slider = document.querySelector('#hero-slider .slides');
+      const dots = document.querySelector('#hero-slider .hero-dots');
+      if (!slider || !dots) return;
+
+      slider.style.gridTemplateColumns = `repeat(${slides.length}, 100%)`;
+      slider.innerHTML = slides.map((src) => `
+        <div class="slide" style="min-height: 320px; position: relative;">
+          <img src="${src}" alt="Hero Banner" style="width:100%; height:100%; object-fit:cover; display:block;">
+        </div>
+      `).join('');
+
+      dots.innerHTML = slides.map((_, idx) => `<button class="dot" data-index="${idx}"></button>`).join('');
+
+      const dotNodes = Array.from(dots.querySelectorAll('button'));
+      let index = 0;
+      const setActive = () => {
+        slider.style.transform = `translateX(-${index * 100}%)`;
+        dotNodes.forEach((dot, i) => {
+          dot.style.background = i === index ? 'white' : 'rgba(255,255,255,0.4)';
+          dot.style.width = i === index ? '22px' : '10px';
+        });
+      };
+
+      dotNodes.forEach((dot) => dot.addEventListener('click', () => {
+        index = Number(dot.dataset.index);
+        setActive();
+      }));
+
+      let timer = setInterval(() => {
+        index = (index + 1) % slides.length;
+        setActive();
+      }, 5000);
+
+      const container = document.getElementById('hero-slider');
+      container?.addEventListener('mouseenter', () => clearInterval(timer));
+      container?.addEventListener('mouseleave', () => {
+        timer = setInterval(() => {
+          index = (index + 1) % slides.length;
+          setActive();
+        }, 5000);
+      });
+
+      setActive();
+    }
+
+    (async () => {
+      try {
+        const products = await window.StaticSite.loadProducts();
+        renderCarousel(products.slice(0, 12));
+      } catch (error) {
+        console.error(error);
+      }
+      renderHeroSlider();
+    })();
+  </script>
+</body>
+</html>

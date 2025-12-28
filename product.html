@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Produk - MotorKu (Static)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <style>
+    .page { padding: 2rem 1.25rem 2.5rem; }
+    .card {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.35);
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+    .btn-outline {
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 0.55rem 0.9rem;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(11,18,37,0.8);
+    }
+    .layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.25rem; }
+    .layout img { width: 100%; border-radius: 14px; background: #0b1225; object-fit: cover; max-height: 420px; }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+    h1 { margin: 0 0 0.6rem; }
+    .muted { color: var(--muted); margin: 0.15rem 0; white-space: pre-line; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(168,85,247,0.15);
+      color: #e9d5ff;
+      font-size: 0.9rem;
+      margin-right: 0.35rem;
+    }
+    .status-pill {
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .status-ready { background: rgba(52,211,153,0.2); color: #bbf7d0; border: 1px solid rgba(52,211,153,0.35); }
+    .status-soldout { background: rgba(248,113,113,0.2); color: #fecdd3; border: 1px solid rgba(248,113,113,0.35); }
+    .price { font-size: 1.4rem; font-weight: 700; margin: 0.5rem 0 0.8rem; color: #38bdf8; }
+    .actions { display:flex; flex-wrap: wrap; gap: 0.55rem; margin: 0.6rem 0; }
+    .btn-primary {
+      border: none;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--accent);
+      color: #0b1225;
+      box-shadow: 0 12px 30px rgba(88,28,135,0.35);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">
+      <img src="assets/images/motorku-logo.png" alt="MotorKu Logo">
+    </div>
+    <div class="menu">
+      <a href="index.html">Home</a>
+      <a href="motor.html">Motor</a>
+      <a class="btn" href="motor.html">Katalog</a>
+    </div>
+  </nav>
+
+  <div class="page" id="page">
+    <div class="card" id="card" style="display:none;"></div>
+    <div class="empty-state" id="empty">Memuat detail produk...</div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="brand">
+        <h3>Perselastore</h3>
+        <ul>
+          <li>6282126601967</li>
+          <li>Ruko Lamongan Trade Center A-31</li>
+          <li>perselastore@gmail.com</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Tentang</h4>
+        <ul>
+          <li>Beranda</li>
+          <li>Tentang</li>
+          <li>Produk</li>
+          <li>Kontak</li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom-bar">
+      <span>© Copyright 2020 - 2025</span>
+      <div class="social">
+        <span>F</span>
+        <span>T</span>
+        <span>I</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    function getQueryId() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('id');
+    }
+
+    function renderProduct(product) {
+      const card = document.getElementById('card');
+      const empty = document.getElementById('empty');
+
+      if (!product) {
+        empty.textContent = 'Produk tidak ditemukan.';
+        return;
+      }
+
+      const status = (product.status || 'ready').toLowerCase();
+      const isSoldout = status === 'soldout';
+      const image = window.StaticSite.buildImageSrc(product.image);
+
+      card.style.display = 'block';
+      empty.style.display = 'none';
+      card.innerHTML = `
+        <div class="top">
+          <h1 style="margin:0;">${product.name}</h1>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <span class="status-pill ${isSoldout ? 'status-soldout' : 'status-ready'}">
+              ${isSoldout ? 'Soldout' : 'Ready'}
+            </span>
+          </div>
+        </div>
+        <div class="layout">
+          <div>
+            <img src="${image}" alt="${product.name}">
+          </div>
+          <div>
+            ${product.brand ? `<div class="pill">${product.brand}</div>` : ''}
+            ${product.type ? `<div class="pill" style="background: rgba(56,189,248,0.18); color:#bae6fd;">${product.type}</div>` : ''}
+            ${product.year ? `<div class="pill" style="background: rgba(251,113,133,0.16); color:#fecdd3;">${product.year}</div>` : ''}
+            <div class="price">${product.price !== null ? window.StaticSite.formatPrice(product.price) : 'Harga belum tersedia'}</div>
+            <div class="actions">
+              ${isSoldout ? '<span class="btn-primary" style="pointer-events:none; opacity:0.6;">Soldout</span>' : `<a class="btn-primary" href="checkout.html?id=${encodeURIComponent(product.id)}">Checkout</a>`}
+              <a class="btn-outline" href="motor.html">Kembali</a>
+            </div>
+            <p class="muted">${product.description || 'Belum ada deskripsi untuk produk ini.'}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    (async () => {
+      const id = getQueryId();
+      if (!id) {
+        document.getElementById('empty').textContent = 'ID produk tidak ditemukan.';
+        return;
+      }
+      const product = await window.StaticSite.findProductById(id);
+      renderProduct(product);
+    })();
+  </script>
+</body>
+</html>

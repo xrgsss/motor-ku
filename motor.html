@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MotorKu - Katalog Motor (Static)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <style>
+    .hero {
+      padding: 2.5rem 2.5rem 1.5rem;
+      text-align: center;
+    }
+    .hero h1 { margin: 0 0 0.5rem; font-size: clamp(2rem, 4vw, 2.6rem); color: #e5e7eb; }
+    .hero p { margin: 0 0 1.25rem; color: var(--muted); }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+    .filters input,
+    .filters select {
+      background: rgba(17,24,39,0.9);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--text);
+      padding: 0.65rem 0.9rem;
+      border-radius: 12px;
+      min-width: 200px;
+    }
+    .btn {
+      border: none;
+      cursor: pointer;
+      padding: 0.7rem 1.2rem;
+      border-radius: 12px;
+      font-weight: 600;
+      color: #0b1225;
+      background: var(--accent);
+      box-shadow: 0 12px 30px rgba(88,28,135,0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 14px 32px rgba(88,28,135,0.4); }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+      padding: 0 2rem 2.5rem;
+      justify-items: center;
+    }
+    .motor-card {
+      position: relative;
+      width: 240px;
+      background: #0f172a;
+      border-radius: 18px;
+      padding: 1rem;
+      box-shadow: 0 14px 28px rgba(0,0,0,0.28);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: transform 0.2s ease, border 0.2s;
+      text-decoration: none;
+      color: inherit;
+    }
+    .motor-card:hover { transform: translateY(-4px); border-color: rgba(168,85,247,0.4); }
+    .motor-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 0.7rem;
+      background: #0b1225;
+    }
+    .motor-card h3 {
+      margin: 0 0 0.25rem;
+      font-size: 1.05rem;
+      color: #e5e7eb;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+    .motor-card .brand {
+      margin: 0 0 0.25rem;
+      color: #cbd5e1;
+      text-align: center;
+      letter-spacing: 0.08em;
+      font-size: 0.9rem;
+    }
+    .motor-card p { margin: 0.2rem 0; color: var(--muted); text-align: center; }
+    .price {
+      font-weight: 700;
+      color: var(--blue);
+      margin-top: 0.4rem;
+      text-align: center;
+    }
+    .price.soldout { color: var(--muted); }
+    .soldout-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(248,113,113,0.9);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+    }
+    .empty {
+      grid-column: 1/-1;
+      text-align: center;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: rgba(15,23,42,0.85);
+      color: var(--muted);
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    @media (max-width: 640px) {
+      nav { padding: 0.9rem 1.2rem; }
+      .hero { padding: 2rem 1.2rem 1rem; }
+      .container { padding: 0 1.2rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">
+      <img src="assets/images/motorku-logo.png" alt="MotorKu Logo">
+    </div>
+    <div class="menu">
+      <a href="index.html">Home</a>
+      <a href="motor.html" class="active">Motor</a>
+      <a class="btn" href="index.html">Beranda</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1>Katalog Motor</h1>
+    <p>Telusuri motor impianmu dengan filter merk dan tipe pada tampilan neon futuristik.</p>
+    <form class="filters" id="filter-form">
+      <input type="text" id="search" name="search" placeholder="Cari merk atau nama..." list="brand-options">
+      <datalist id="brand-options"></datalist>
+      <select id="type" name="type">
+        <option value="">Semua Tipe</option>
+      </select>
+      <button id="btnSearch" class="btn" type="submit">Cari</button>
+    </form>
+  </header>
+
+  <main id="motor-list" class="container">
+    <p class="empty">Memuat data katalog...</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="brand">
+        <h3>Perselastore</h3>
+        <ul>
+          <li>6282126601967</li>
+          <li>Ruko Lamongan Trade Center A-31</li>
+          <li>perselastore@gmail.com</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Tentang</h4>
+        <ul>
+          <li>Beranda</li>
+          <li>Tentang</li>
+          <li>Produk</li>
+          <li>Kontak</li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom-bar">
+      <span>© Copyright 2020 - 2025</span>
+      <div class="social">
+        <span>F</span>
+        <span>T</span>
+        <span>I</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    const searchInput = document.getElementById('search');
+    const typeSelect = document.getElementById('type');
+    const brandOptions = document.getElementById('brand-options');
+    const motorList = document.getElementById('motor-list');
+    const filterForm = document.getElementById('filter-form');
+
+    function renderOptions(products) {
+      const brands = [...new Set(products.map((p) => p.brand).filter(Boolean))].sort();
+      const types = [...new Set(products.map((p) => (p.type || '').toLowerCase()).filter(Boolean))].sort();
+
+      brandOptions.innerHTML = brands.map((b) => `<option value="${b}"></option>`).join('');
+      typeSelect.innerHTML = '<option value=\"\">Semua Tipe</option>' + types.map((t) => {
+        const label = t.charAt(0).toUpperCase() + t.slice(1);
+        return `<option value="${t}">${label}</option>`;
+      }).join('');
+    }
+
+    function renderList(products) {
+      motorList.innerHTML = '';
+      if (!products.length) {
+        motorList.innerHTML = '<p class=\"empty\">Tidak ada motor ditemukan.</p>';
+        return;
+      }
+
+      products.forEach((motor) => {
+        const isSoldOut = (motor.status || '').toLowerCase() === 'soldout';
+        const card = document.createElement('a');
+        card.className = 'motor-card';
+        card.href = `product.html?id=${encodeURIComponent(motor.id)}`;
+        card.innerHTML = `
+          ${isSoldOut ? '<div class="soldout-badge">Sold Out</div>' : ''}
+          <img src="${window.StaticSite.buildImageSrc(motor.image)}" alt="${motor.name}">
+          <h3>${(motor.name || '').toUpperCase()}</h3>
+          <p class="brand">${(motor.brand || 'Brand tidak diketahui').toUpperCase()}</p>
+          <p class="price ${isSoldOut ? 'soldout' : ''}">
+            ${isSoldOut ? 'Sold Out' : window.StaticSite.formatPrice(motor.price)}
+          </p>
+          <p>${motor.type || ''} ${motor.year ? '&middot; ' + motor.year : ''}</p>
+        `;
+        motorList.appendChild(card);
+      });
+    }
+
+    function applyFilters(products) {
+      const term = (searchInput.value || '').toLowerCase();
+      const type = (typeSelect.value || '').toLowerCase();
+      return products.filter((p) => {
+        const matchesTerm = !term ||
+          (p.brand && p.brand.toLowerCase().includes(term)) ||
+          (p.name && p.name.toLowerCase().includes(term));
+        const matchesType = !type || (p.type && p.type.toLowerCase() === type);
+        return matchesTerm && matchesType;
+      });
+    }
+
+    (async () => {
+      const products = await window.StaticSite.loadProducts();
+      renderOptions(products);
+      renderList(products);
+
+      filterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        renderList(applyFilters(products));
+      });
+    })();
+  </script>
+</body>
+</html>
